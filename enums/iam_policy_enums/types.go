@@ -34,6 +34,11 @@ func (t Type) GetPolicyDataActions() ([]string, error) {
 			"ec2:*",
 			"ecs:*",
 			"secretsmanager:*",
+			"cloudformation:DescribeStacks",
+			"cloudformation:DescribeStackResources",
+			"cloudformation:DescribeStackEvents",
+			"cloudformation:UpdateStack",
+			"ssm:GetParameters",
 		}, nil
 	case AwsStaticSiteDeployment:
 		return []string{
