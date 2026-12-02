@@ -5,6 +5,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/acm"
 	"github.com/aws/aws-sdk-go-v2/service/autoscaling"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront"
 	"github.com/aws/aws-sdk-go-v2/service/cloudwatch"
 	"github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs"
@@ -202,6 +203,19 @@ func GetAsgClient(region string) (*autoscaling.Client, error) {
 	})
 
 	return asgClient, nil
+}
+
+func GetCloudFormationClient(region string) (*cloudformation.Client, error) {
+	cfg, err := config.LoadDefaultConfig(context.TODO())
+	if err != nil {
+		return nil, err
+	}
+
+	cloudFormationClient := cloudformation.NewFromConfig(cfg, func(options *cloudformation.Options) {
+		options.Region = region
+	})
+
+	return cloudFormationClient, nil
 }
 
 func GetCloudwatchClient(parameters map[string]interface{}) (*cloudwatch.Client, error) {
