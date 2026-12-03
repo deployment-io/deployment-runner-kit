@@ -39,6 +39,10 @@ func (t Type) GetPolicyDataActions() ([]string, error) {
 			"cloudformation:DescribeStackEvents",
 			"cloudformation:UpdateStack",
 			"ssm:GetParameters",
+			// CloudFormation resolves the launch template's Fn::GetAtt on the
+			// instance profile's Arn with the caller's permissions, so the
+			// controller's own resize (UpdateStack) needs this to read it.
+			"iam:GetInstanceProfile",
 		}, nil
 	case AwsStaticSiteDeployment:
 		return []string{
