@@ -50,6 +50,15 @@ func TestRunDependencyBump(t *testing.T) {
 	}
 }
 
+func TestRebuildTaskPreview(t *testing.T) {
+	if RebuildTaskPreview != 39 {
+		t.Errorf("RebuildTaskPreview = %d; want 39", RebuildTaskPreview)
+	}
+	if got := RebuildTaskPreview.String(); got != "Rebuild Task Preview" {
+		t.Errorf("RebuildTaskPreview.String() = %q; want %q", got, "Rebuild Task Preview")
+	}
+}
+
 // RunNewAutomation and RunNewAgent are deprecated (the automations feature is
 // gone) but old job documents still store them, so their values must not move.
 func TestDeprecatedAutomationCommandValues(t *testing.T) {

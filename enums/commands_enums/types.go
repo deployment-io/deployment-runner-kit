@@ -72,6 +72,15 @@ const (
 	// runner checks out a Task repository, bumps it to libraries the Task
 	// merged, and pushes the result, with no agent.
 	RunDependencyBump Type = 38
+	// RebuildTaskPreview is the only command of a Rebuild preview Job: the
+	// runner redeploys the previews of a Task's last QA round (sites and
+	// backends) and runs each backend's seed command, with no agent. Progress
+	// is the Job's own state; each preview sends the usual
+	// preview_deploy_finished Task event. Each repository is built from the
+	// latest commit of its own Task branch
+	// (parameters_enums.RebuildTaskPreviewBranches) when that branch exists on
+	// origin, otherwise from the latest commit of its base branch.
+	RebuildTaskPreview Type = 39
 )
 
 var typeToString = map[Type]string{
@@ -113,6 +122,7 @@ var typeToString = map[Type]string{
 	DeleteAwsCloudMapNamespaces:              "Delete AWS Cloud Map Namespaces",
 	RunProductionWatch:                       "Run Production Watch",
 	RunDependencyBump:                        "Run Dependency Bump",
+	RebuildTaskPreview:                       "Rebuild Task Preview",
 }
 
 func (t Type) String() string {

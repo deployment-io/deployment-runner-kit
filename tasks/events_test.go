@@ -1,6 +1,7 @@
 package tasks
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
 	"unicode/utf8"
@@ -299,5 +300,37 @@ func TestTaskEventBoundURLs(t *testing.T) {
 		if pd.PreviewDeploy.URL != want {
 			t.Errorf("preview URL %q -> %q; want %q", in, pd.PreviewDeploy.URL, want)
 		}
+	}
+}
+
+// Without a PreviewID the JSON is unchanged from before the field existed
+// (omitempty); with one, the JSON carries "previewID".
+func TestTaskEventPreviewDeployPreviewIDJSON(t *testing.T) {
+	without := TaskEventV1{Type: TaskEventPreviewDeployFinished, Stage: TaskEventStageQA,
+		PreviewDeploy: &TaskEventPreviewDeployV1{Kind: TaskEventPreviewKindBackend, URL: "https://p.example.com", OK: true}}
+	data, err := json.Marshal(without)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(data), "previewID") {
+		t.Errorf("previewID present without one set: %s", data)
+	}
+
+	with := TaskEventV1{Type: TaskEventPreviewDeployFinished, Stage: TaskEventStageQA,
+		PreviewDeploy: &TaskEventPreviewDeployV1{Kind: TaskEventPreviewKindBackend, URL: "https://p.example.com", OK: true, PreviewID: "p123"}}
+	data, err = json.Marshal(with)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fields map[string]interface{}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		t.Fatal(err)
+	}
+	pd, ok := fields["previewDeploy"].(map[string]interface{})
+	if !ok {
+		t.Fatalf("missing previewDeploy in %s", data)
+	}
+	if pd["previewID"] != "p123" {
+		t.Errorf("previewID = %v; want %q", pd["previewID"], "p123")
 	}
 }
