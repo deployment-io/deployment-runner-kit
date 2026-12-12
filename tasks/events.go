@@ -188,6 +188,8 @@ type TaskEventPreviewDeployV1 struct {
 	Migrate        *TaskEventCommandV1 `json:"migrate,omitempty" bson:"migrate,omitempty"`
 	Seed           *TaskEventCommandV1 `json:"seed,omitempty" bson:"seed,omitempty"`
 	Roles          []string            `json:"roles" bson:"roles"`
+	// PreviewID is the preview's Deployment ID. "" for an older event.
+	PreviewID string `json:"previewID,omitempty" bson:"previewID,omitempty"`
 }
 
 type TaskEventCommandV1 struct {
@@ -416,6 +418,7 @@ func (e *TaskEventV1) Bound() bool {
 		boundCommand(p.Migrate)
 		boundCommand(p.Seed)
 		p.Roles = capStrings(p.Roles, TaskEventMaxListEntries, TaskEventShortTextRunes)
+		p.PreviewID = capRunes(p.PreviewID, TaskEventShortTextRunes)
 	case e.QACheck != nil:
 		p := e.QACheck
 		p.Criterion = nonNegative(p.Criterion)

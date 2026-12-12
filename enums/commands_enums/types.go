@@ -72,6 +72,14 @@ const (
 	// runner checks out a Task repository, bumps it to libraries the Task
 	// merged, and pushes the result, with no agent.
 	RunDependencyBump Type = 38
+	// OpenTaskPreview is the only command of an Open preview Job: the runner
+	// redeploys the previews of a Task's last QA round and runs each
+	// backend's seed command, with no agent, reporting through
+	// Jobs.UpdateTaskPreviewOpenV1. Each repository is built from the latest
+	// commit of its own Task branch (parameters_enums.OpenTaskPreviewBranches)
+	// when that branch exists on origin, otherwise from the latest commit of
+	// its base branch.
+	OpenTaskPreview Type = 39
 )
 
 var typeToString = map[Type]string{
@@ -113,6 +121,7 @@ var typeToString = map[Type]string{
 	DeleteAwsCloudMapNamespaces:              "Delete AWS Cloud Map Namespaces",
 	RunProductionWatch:                       "Run Production Watch",
 	RunDependencyBump:                        "Run Dependency Bump",
+	OpenTaskPreview:                          "Open Task Preview",
 }
 
 func (t Type) String() string {
