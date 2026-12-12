@@ -46,7 +46,7 @@ func (u PreviewTestUserV1) GoString() string {
 //
 // JobID is the hex ID of the Job that deployed the preview; deployment-server
 // accepts a save only when that Job exists in the organization, its type is
-// RunTaskStep or OpenTaskPreview, its state is Running and its TaskID equals
+// RunTaskStep or RebuildTaskPreview, its state is Running and its TaskID equals
 // TaskID. PreviewID is the backend preview's Deployment ID
 // (EnsureTaskPreviewReplyV1.PreviewID), the same ID the test-user email ends
 // with.

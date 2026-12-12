@@ -270,10 +270,10 @@ const (
 	// CREATION of a Step Job: the runner bumps the Task's repositories to
 	// them before the agent runs.
 	StartUpBumpSources Key = 148 //string - JSON array of tasks.StartUpBumpSourceV1
-	// OpenTaskPreviewBranches are each Task repository's own Task branch for an
-	// Open preview Job, stamped AT JOB CREATION; the Job does not stamp
+	// RebuildTaskPreviewBranches are each Task repository's own Task branch for
+	// a Rebuild preview Job, stamped AT JOB CREATION; the Job does not stamp
 	// TaskBranchName.
-	OpenTaskPreviewBranches Key = 149 //string - JSON array of tasks.OpenTaskPreviewBranchV1
+	RebuildTaskPreviewBranches Key = 149 //string - JSON array of tasks.RebuildTaskPreviewBranchV1
 )
 
 var keyToString = map[Key]string{
@@ -414,7 +414,7 @@ var keyToString = map[Key]string{
 	ProductionEvidence:         "production evidence",
 	DependencyBumpRequest:      "dependency bump request",
 	StartUpBumpSources:         "start up bump sources",
-	OpenTaskPreviewBranches:    "open task preview branches",
+	RebuildTaskPreviewBranches: "rebuild task preview branches",
 }
 
 func (k Key) String() string {
@@ -563,7 +563,7 @@ var keyMap = map[Key]string{
 	ProductionEvidence:         "146",
 	DependencyBumpRequest:      "147",
 	StartUpBumpSources:         "148",
-	OpenTaskPreviewBranches:    "149",
+	RebuildTaskPreviewBranches: "149",
 }
 
 func (k Key) Key() (string, error) {

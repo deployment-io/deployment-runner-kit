@@ -50,12 +50,12 @@ func TestRunDependencyBump(t *testing.T) {
 	}
 }
 
-func TestOpenTaskPreview(t *testing.T) {
-	if OpenTaskPreview != 39 {
-		t.Errorf("OpenTaskPreview = %d; want 39", OpenTaskPreview)
+func TestRebuildTaskPreview(t *testing.T) {
+	if RebuildTaskPreview != 39 {
+		t.Errorf("RebuildTaskPreview = %d; want 39", RebuildTaskPreview)
 	}
-	if got := OpenTaskPreview.String(); got != "Open Task Preview" {
-		t.Errorf("OpenTaskPreview.String() = %q; want %q", got, "Open Task Preview")
+	if got := RebuildTaskPreview.String(); got != "Rebuild Task Preview" {
+		t.Errorf("RebuildTaskPreview.String() = %q; want %q", got, "Rebuild Task Preview")
 	}
 }
 

@@ -103,7 +103,7 @@ func TestContextRefreshKeys(t *testing.T) {
 		{ProductionEvidence, 146, "production evidence", "146"},
 		{DependencyBumpRequest, 147, "dependency bump request", "147"},
 		{StartUpBumpSources, 148, "start up bump sources", "148"},
-		{OpenTaskPreviewBranches, 149, "open task preview branches", "149"},
+		{RebuildTaskPreviewBranches, 149, "rebuild task preview branches", "149"},
 	}
 	for _, c := range cases {
 		if c.key != c.value {
