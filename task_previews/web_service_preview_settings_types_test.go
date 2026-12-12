@@ -67,35 +67,6 @@ func TestWebServicePreviewSettingsReplyGobRoundTrip(t *testing.T) {
 	}
 }
 
-// A runner built before PreviewAPIPathPrefix decodes a reply carrying it: gob
-// skips the field, and the default is "".
-func TestPreviewAPIPathPrefixIgnoredByOlderRunner(t *testing.T) {
-	type olderWebServicePreviewSettingsV1 struct {
-		DeploymentName string
-	}
-	type olderReply struct {
-		Services []olderWebServicePreviewSettingsV1
-	}
-	in := WebServicePreviewSettingsReplyV1{
-		Services: []WebServicePreviewSettingsV1{{
-			DeploymentName:       "api",
-			PreviewAPIPathPrefix: "/v1",
-		}},
-	}
-	var out olderReply
-	gobRoundTrip(t, in, &out)
-	want := olderReply{Services: []olderWebServicePreviewSettingsV1{{DeploymentName: "api"}}}
-	if !reflect.DeepEqual(out, want) {
-		t.Errorf("got %+v\nwant %+v", out, want)
-	}
-
-	var full WebServicePreviewSettingsReplyV1
-	gobRoundTrip(t, in, &full)
-	if full.Services[0].PreviewAPIPathPrefix != "/v1" {
-		t.Errorf("PreviewAPIPathPrefix = %q; want %q", full.Services[0].PreviewAPIPathPrefix, "/v1")
-	}
-}
-
 // A runner built before BuildSecrets decodes a reply carrying them: gob skips the field.
 func TestWebServicePreviewSettingsBuildSecretsIgnoredByOlderRunner(t *testing.T) {
 	type olderWebServicePreviewSettingsV1 struct {

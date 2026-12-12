@@ -123,12 +123,6 @@ type WebServicePreviewSettingsV1 struct {
 	// runner built before this field ignores it (gob skips fields its struct
 	// lacks).
 	PreviewBrowserSignInPath string
-	// PreviewAPIPathPrefix is the path prefix every route of this service's API
-	// is under (e.g. /v1), set on the service's Test users section. "" when
-	// unset, and then the Task's site previews call the backend on its own
-	// host as today. A runner built before this field ignores it (gob skips
-	// fields its struct lacks).
-	PreviewAPIPathPrefix string
 	// BuildSecrets are this service's preview build secrets, decrypted: name →
 	// value, nil when it has none. Never production's build secrets. They are for
 	// this service's backend preview build only, and stay runner-side: never in an
