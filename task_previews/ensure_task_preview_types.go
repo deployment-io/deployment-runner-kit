@@ -46,6 +46,14 @@ type EnsureTaskPreviewArgsV1 struct {
 	ServiceName string
 	// ServiceType is one of the ServiceType* tokens above.
 	ServiceType string
+
+	// ProductionServiceName is the production service's name, when the runner
+	// knows one — for a web-service preview, the DeploymentName of the service
+	// in its plan. Optional: deployment-server builds the preview hostname's
+	// <service> label from it, falling back to ServiceName when it is empty (so
+	// a static site published from "dist" gets "dist"), and to "service" only
+	// when nothing is left.
+	ProductionServiceName string
 }
 
 // EnsureTaskPreviewReplyV1 is the resolved identity of THIS service's Deployment.
@@ -72,4 +80,15 @@ type EnsureTaskPreviewReplyV1 struct {
 	LoadBalancerArn    string
 	LoadBalancerDns    string
 	EcsServiceArn      string
+
+	// Hostname is the full hostname deployment-server assigned to this preview
+	// (e.g. web-k3m9qz.x7f2q9.deploymentpreview.com), or "" when it has none —
+	// for example an older deployment-server. The runner must never build a
+	// hostname itself; it only ever uses the one it's given here.
+	Hostname string
+
+	// CertificateDomain is "*.<org>.deploymentpreview.com", the wildcard
+	// covering every preview hostname in the organization, or "" when there is
+	// none. The runner requests and tracks that certificate.
+	CertificateDomain string
 }
