@@ -58,29 +58,37 @@ func (a ReportPreviewCertificateArgsV1) Validate() error {
 	if a.TaskID == "" {
 		return fmt.Errorf("task id is required")
 	}
-	if a.JobID == "" {
+	return validatePreviewCertificateReport(a.JobID, a.CertificateDomain, a.ValidationName, a.ValidationValue)
+}
+
+// validatePreviewCertificateReport checks the fields a preview certificate
+// report carries besides its Task, in this order, and returns the first
+// failure. Both ReportPreviewCertificateArgsV1 and
+// ReportOrganizationPreviewCertificateArgsV1 use it.
+func validatePreviewCertificateReport(jobID, certificateDomain, validationName, validationValue string) error {
+	if jobID == "" {
 		return fmt.Errorf("job id is required")
 	}
-	if a.CertificateDomain == "" {
+	if certificateDomain == "" {
 		return fmt.Errorf("certificate domain is required")
 	}
-	if nameOverLimit, labelOverLimit := nameAndLabelsOverLimit(a.CertificateDomain); nameOverLimit {
+	if nameOverLimit, labelOverLimit := nameAndLabelsOverLimit(certificateDomain); nameOverLimit {
 		return fmt.Errorf("certificate domain is longer than %d bytes", MaxPreviewHostnameBytes)
 	} else if labelOverLimit {
 		return fmt.Errorf("a certificate domain label is longer than %d bytes", MaxPreviewHostnameLabelBytes)
 	}
-	if a.ValidationName == "" {
+	if validationName == "" {
 		return fmt.Errorf("validation name is required")
 	}
-	if nameOverLimit, labelOverLimit := nameAndLabelsOverLimit(a.ValidationName); nameOverLimit {
+	if nameOverLimit, labelOverLimit := nameAndLabelsOverLimit(validationName); nameOverLimit {
 		return fmt.Errorf("validation name is longer than %d bytes", MaxPreviewHostnameBytes)
 	} else if labelOverLimit {
 		return fmt.Errorf("a validation name label is longer than %d bytes", MaxPreviewHostnameLabelBytes)
 	}
-	if a.ValidationValue == "" {
+	if validationValue == "" {
 		return fmt.Errorf("validation value is required")
 	}
-	if nameOverLimit, labelOverLimit := nameAndLabelsOverLimit(a.ValidationValue); nameOverLimit {
+	if nameOverLimit, labelOverLimit := nameAndLabelsOverLimit(validationValue); nameOverLimit {
 		return fmt.Errorf("validation value is longer than %d bytes", MaxPreviewHostnameBytes)
 	} else if labelOverLimit {
 		return fmt.Errorf("a validation value label is longer than %d bytes", MaxPreviewHostnameLabelBytes)
@@ -91,6 +99,37 @@ func (a ReportPreviewCertificateArgsV1) Validate() error {
 // ReportPreviewCertificateReplyV1: Written is true when deployment-server
 // wrote the validation record.
 type ReportPreviewCertificateReplyV1 struct {
+	Written bool
+}
+
+// ReportOrganizationPreviewCertificateArgsV1 is sent to deployment-server's
+// RPC TaskPreviews.ReportOrganizationPreviewCertificateV1, which writes the
+// organization's preview certificate's ACM DNS validation record
+// (CertificateDomain -> ValidationName/ValidationValue), as
+// ReportPreviewCertificateArgsV1 does, outside any Task.
+//
+// JobID is the hex ID of the Running Ensure preview certificate Job
+// (commands_enums.EnsurePreviewCertificate) that sends the report.
+type ReportOrganizationPreviewCertificateArgsV1 struct {
+	types.AuthArgsV1
+	JobID string
+
+	CertificateDomain string
+	ValidationName    string
+	ValidationValue   string
+}
+
+// Validate reports why a ReportOrganizationPreviewCertificateArgsV1 can't be
+// accepted. Fields are checked in struct order; the first failure is
+// returned. The checks and messages are ReportPreviewCertificateArgsV1's,
+// minus its TaskID check.
+func (a ReportOrganizationPreviewCertificateArgsV1) Validate() error {
+	return validatePreviewCertificateReport(a.JobID, a.CertificateDomain, a.ValidationName, a.ValidationValue)
+}
+
+// ReportOrganizationPreviewCertificateReplyV1: Written is true when
+// deployment-server wrote the validation record.
+type ReportOrganizationPreviewCertificateReplyV1 struct {
 	Written bool
 }
 
