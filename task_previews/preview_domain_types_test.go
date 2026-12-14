@@ -156,6 +156,58 @@ func TestReportPreviewCertificateArgsV1Validate(t *testing.T) {
 	}
 }
 
+func TestReportOrganizationPreviewCertificateArgsV1Validate(t *testing.T) {
+	valid := func() ReportOrganizationPreviewCertificateArgsV1 {
+		return ReportOrganizationPreviewCertificateArgsV1{
+			JobID:             "j",
+			CertificateDomain: "*.x7f2q9.deploymentpreview.com",
+			ValidationName:    "_abc.x7f2q9.deploymentpreview.com.",
+			ValidationValue:   "_def.acm-validations.aws.",
+		}
+	}
+	nameOverLimit := domainOfBytes(MaxPreviewHostnameBytes + 1)
+	labelOverLimit := strings.Repeat("a", MaxPreviewHostnameLabelBytes+1)
+	with := func(edit func(*ReportOrganizationPreviewCertificateArgsV1)) ReportOrganizationPreviewCertificateArgsV1 {
+		a := valid()
+		edit(&a)
+		return a
+	}
+
+	cases := []struct {
+		name    string
+		args    ReportOrganizationPreviewCertificateArgsV1
+		wantErr string
+	}{
+		{name: "valid", args: valid()},
+		{name: "empty job id", args: with(func(a *ReportOrganizationPreviewCertificateArgsV1) { a.JobID = "" }), wantErr: "job id is required"},
+		{name: "empty certificate domain", args: with(func(a *ReportOrganizationPreviewCertificateArgsV1) { a.CertificateDomain = "" }), wantErr: "certificate domain is required"},
+		{name: "certificate domain over limit", args: with(func(a *ReportOrganizationPreviewCertificateArgsV1) { a.CertificateDomain = nameOverLimit }), wantErr: "certificate domain is longer than 253 bytes"},
+		{name: "certificate domain label over limit", args: with(func(a *ReportOrganizationPreviewCertificateArgsV1) { a.CertificateDomain = labelOverLimit }), wantErr: "a certificate domain label is longer than 63 bytes"},
+		{name: "empty validation name", args: with(func(a *ReportOrganizationPreviewCertificateArgsV1) { a.ValidationName = "" }), wantErr: "validation name is required"},
+		{name: "validation name over limit", args: with(func(a *ReportOrganizationPreviewCertificateArgsV1) { a.ValidationName = nameOverLimit }), wantErr: "validation name is longer than 253 bytes"},
+		{name: "empty validation value", args: with(func(a *ReportOrganizationPreviewCertificateArgsV1) { a.ValidationValue = "" }), wantErr: "validation value is required"},
+		{name: "validation value over limit", args: with(func(a *ReportOrganizationPreviewCertificateArgsV1) { a.ValidationValue = nameOverLimit }), wantErr: "validation value is longer than 253 bytes"},
+	}
+
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			err := c.args.Validate()
+			if c.wantErr == "" {
+				if err != nil {
+					t.Fatalf("Validate() = %v; want nil", err)
+				}
+				return
+			}
+			if err == nil {
+				t.Fatalf("Validate() = nil; want error %q", c.wantErr)
+			}
+			if err.Error() != c.wantErr {
+				t.Fatalf("Validate() = %q; want %q", err.Error(), c.wantErr)
+			}
+		})
+	}
+}
+
 func TestReportPreviewHostnameArgsV1Validate(t *testing.T) {
 	valid := func() ReportPreviewHostnameArgsV1 {
 		return ReportPreviewHostnameArgsV1{

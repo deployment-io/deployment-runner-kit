@@ -81,6 +81,12 @@ const (
 	// (parameters_enums.RebuildTaskPreviewBranches) when that branch exists on
 	// origin, otherwise from the latest commit of its base branch.
 	RebuildTaskPreview Type = 39
+	// EnsurePreviewCertificate is the only command of an Ensure preview
+	// certificate Job: the runner finds or requests its organization's preview
+	// certificate (parameters_enums.PreviewCertificateDomain) in its own
+	// account, in us-east-1, and reports the DNS validation record. It has no
+	// Task, no checkout and no agent.
+	EnsurePreviewCertificate Type = 40
 )
 
 var typeToString = map[Type]string{
@@ -123,6 +129,7 @@ var typeToString = map[Type]string{
 	RunProductionWatch:                       "Run Production Watch",
 	RunDependencyBump:                        "Run Dependency Bump",
 	RebuildTaskPreview:                       "Rebuild Task Preview",
+	EnsurePreviewCertificate:                 "Ensure Preview Certificate",
 }
 
 func (t Type) String() string {

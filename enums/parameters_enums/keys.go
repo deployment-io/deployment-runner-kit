@@ -274,6 +274,9 @@ const (
 	// a Rebuild preview Job, stamped AT JOB CREATION; the Job does not stamp
 	// TaskBranchName.
 	RebuildTaskPreviewBranches Key = 149 //string - JSON array of tasks.RebuildTaskPreviewBranchV1
+	// PreviewCertificateDomain is the domain of the organization's preview
+	// certificate for an Ensure preview certificate Job.
+	PreviewCertificateDomain Key = 150 //string - the certificate's domain, *.<slug>.deploymentpreview.com
 )
 
 var keyToString = map[Key]string{
@@ -415,6 +418,7 @@ var keyToString = map[Key]string{
 	DependencyBumpRequest:      "dependency bump request",
 	StartUpBumpSources:         "start up bump sources",
 	RebuildTaskPreviewBranches: "rebuild task preview branches",
+	PreviewCertificateDomain:   "Preview certificate domain",
 }
 
 func (k Key) String() string {
@@ -564,6 +568,7 @@ var keyMap = map[Key]string{
 	DependencyBumpRequest:      "147",
 	StartUpBumpSources:         "148",
 	RebuildTaskPreviewBranches: "149",
+	PreviewCertificateDomain:   "150",
 }
 
 func (k Key) Key() (string, error) {
